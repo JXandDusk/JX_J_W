@@ -79,7 +79,7 @@
         new ResizeObserver(resize).observe(content.body);
         resize();
       };
-      frame.src='medicine.html?view=inline';
+      frame.src='medicine.html?view=inline&v=che130-gallery1';
       panel.append(frame);
     }
     if(title==='About Me'){document.body.classList.add('starry-home','about-night');const sky=document.createElement('div');sky.className='night-sky';sky.setAttribute('aria-hidden','true');sky.innerHTML='<canvas id="starfield"></canvas>';document.body.prepend(sky);const stars=document.createElement('script');stars.src='../starfield.js?v=20261009';document.body.append(stars);document.querySelector('.space-intro').hidden=true;document.getElementById('about-page').hidden=false;document.querySelector('.space-slots').hidden=true;document.querySelector('.space-note').hidden=true;}
