@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medicine | CHE 130 Medicinal Chemistry — Xander</title>
+<meta name="description" content="Bilingual UC Davis study notes on medicinal chemistry, from lead discovery to receptor binding, ADME and DNA damage.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3c;--sea:#00675f;--rule:#c5dad4;--paper:#f6faf7;--soft:#e5f3ed}
+html{scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,sans-serif}
+main{width:min(1080px,91%);margin:auto}
+a,summary,button{color:var(--sea);cursor:pointer;text-underline-offset:4px}
+button{background:none;border:1px solid var(--sea);padding:7px 15px;font:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ca7139;outline-offset:4px}
+nav,footer,.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav,footer{font-size:14px;padding:25px 0}
+nav a,footer a,.index a{text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,.question{font:normal 2rem/1.16 Georgia,'Songti SC',serif;text-wrap:balance;margin:14px 0}
+h1{font-size:clamp(40px,6.3vw,80px);letter-spacing:-.035em}
+h2{font-size:clamp(30px,4vw,43px)}
+h3{font-size:25px}
+header{border-top:1px solid var(--rule);padding:44px 0 22px;display:grid;grid-template-columns:1.7fr 1fr;gap:28px;align-items:center}
+.kicker,.index small,.ref{font:600 12px/1.6 system-ui;letter-spacing:.11em;text-transform:uppercase;color:var(--sea)}
+header p{max-width:53ch}
+.question{font-size:clamp(22px,2.5vw,30px);line-height:1.38}
+figure{margin:0;background:var(--soft);padding:15px}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;text-align:center;color:var(--sea)}
+.index{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0 46px}
+.index a{padding:18px;background:var(--paper);font:22px/1.22 Georgia,serif;color:var(--ink)}
+.index a:hover{background:var(--soft)}
+.index small{display:block;font-size:10px;margin-bottom:12px}
+section{border-top:1px solid var(--rule);padding:32px 0 42px;display:grid;grid-template-columns:32% 1fr;gap:5%}
+section p{margin:0 0 16px}section h3:first-child{margin-top:0}
+section>div{min-width:0;overflow-wrap:anywhere}
+aside,details{background:#fff;border:1px solid var(--rule);padding:16px 20px;margin:18px 0 0}
+aside{background:var(--soft);border:0}
+summary{font-weight:550}
+details p{margin:14px 0 0}
+.ref{display:inline-block;margin:17px 14px 0 0;letter-spacing:.04em;text-transform:none;font-size:13px}
+footer{border-top:1px solid var(--rule)}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input{width:100%;accent-color:var(--sea);margin:17px 0}
+output{font-weight:650}
+.rail{background:white;height:10px;margin:12px 0}
+.rail div{background:var(--sea);width:50%;height:100%}
+html[lang=en] [lang=zh],html[lang=zh] [lang=en]{display:none}
+html[lang=zh] :is(h1,h2,h3,.index a){line-height:1.42}
+@media(max-width:780px){header,section{grid-template-columns:1fr;gap:14px}header{padding-top:26px}figure{max-width:380px;margin:auto;width:100%}.index{grid-template-columns:1fr 1fr}.index a{padding:14px;font-size:19px}body{font-size:16px}section{padding:24px 0}}
+@media print{button,input,.index,nav{display:none}section{display:block}details p{display:block}aside,details{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<nav><a href="from-school.html">← <span lang="en">From School</span><span lang="zh">课程笔记</span></a><a href="../index.html#knowledge"><span lang="en">Knowledge</span><span lang="zh">知识库</span></a><button type="button" id="language"><span lang="en">中文</span><span lang="zh">English</span></button></nav>
+<header><div><div class="kicker"><span lang="en">13 / Health &nbsp; · &nbsp; Medicine &nbsp; / &nbsp; CHE 130</span><span lang="zh">13 / 健康 &nbsp; · &nbsp; 医学 &nbsp; / &nbsp; CHE 130</span></div><h1><span lang="en">Medicinal Chemistry</span><span lang="zh">药物化学</span></h1><p class="question"><span lang="en">A molecule binds tightly to its target. What else does it take to become a medicine?</span><span lang="zh">一个分子能紧紧结合靶点，离成为药物还有多远？</span></p><p><span lang="en">My UC Davis notes from 30 lectures in fall 2024. Follow a molecule from the first promising result to the moment it leaves the body.</span><span lang="zh">整理自我在 UC Davis 2024 年秋季的 30 讲笔记。跟着一个分子，从第一次显示活性，一直走到它离开人体。</span></p></div>
+<figure><svg viewBox="0 0 340 224" role="img" aria-labelledby="structure">
+<title id="structure">Sulfanilamide / 磺胺</title>
+<g stroke="#123a46" stroke-width="2.7" fill="none">
+<path d="M91 110l30-52h60l30 52-30 52h-60Z M104 110l23-40M176 70l23 40M128 152h46M91 110H52M211 110H247M268 110H295M252 92V54M260 92V54M252 128V166M260 128V166"/>
+</g>
+<g fill="#00675f" font-family="Arial,sans-serif" font-size="23" font-weight="bold"><text x="6" y="118">H₂N</text><text x="295" y="118">NH₂</text></g>
+<text x="248" y="118" font-size="24" fill="#ac5c19">S</text>
+<g fill="#ae443b" font-family="Arial,sans-serif" font-size="23"><text x="247" y="49">O</text><text x="247" y="188">O</text></g>
+</svg><figcaption><span lang="en">Sulfanilamide · A lead from the early lectures</span><span lang="zh">磺胺 · 课程早期的先导化合物案例</span></figcaption></figure></header>
+<div class="index" id="topics">
+<a href="#discovery"><small>01 &nbsp; / &nbsp; <span lang="en">Lectures 01–04</span><span lang="zh">第 01–04 讲</span></small><span lang="en">Drug discovery</span><span lang="zh">药物发现</span></a>
+<a href="#sar"><small>02 &nbsp; / &nbsp; <span lang="en">Lectures 05–07</span><span lang="zh">第 05–07 讲</span></small><span lang="en">Structure &amp; activity</span><span lang="zh">构效关系</span></a>
+<a href="#properties"><small>03 &nbsp; / &nbsp; <span lang="en">Lectures 08–09</span><span lang="zh">第 08–09 讲</span></small><span lang="en">Ionization &amp; log D</span><span lang="zh">电离与分配</span></a>
+<a href="#binding"><small>04 &nbsp; / &nbsp; <span lang="en">Lectures 09–12</span><span lang="zh">第 09–12 讲</span></small><span lang="en">Target binding</span><span lang="zh">靶点结合</span></a>
+<a href="#response"><small>05 &nbsp; / &nbsp; <span lang="en">Lectures 13–15</span><span lang="zh">第 13–15 讲</span></small><span lang="en">Receptor response</span><span lang="zh">受体与效应</span></a>
+<a href="#enzymes"><small>06 &nbsp; / &nbsp; <span lang="en">Lectures 16–24</span><span lang="zh">第 16–24 讲</span></small><span lang="en">Enzyme inhibition</span><span lang="zh">酶与抑制剂</span></a>
+<a href="#adme"><small>07 &nbsp; / &nbsp; <span lang="en">Lectures 25–28</span><span lang="zh">第 25–28 讲</span></small><span lang="en">ADME &amp; exposure</span><span lang="zh">药代动力学</span></a>
+<a href="#dna"><small>08 &nbsp; / &nbsp; <span lang="en">Lectures 29–30</span><span lang="zh">第 29–30 讲</span></small><span lang="en">DNA damage</span><span lang="zh">DNA 损伤</span></a>
+</div>
+<section id="discovery"><div><div class="kicker">01 &nbsp; / &nbsp; <span lang="en">Lectures 01–04</span><span lang="zh">第 01–04 讲</span></div><h2><span lang="en">Drug discovery</span><span lang="zh">药物发现</span></h2></div><div><h3><span lang="en">What makes a hit worth following?</span><span lang="zh">筛选命中了，值得继续研究吗？</span></h3>
+<p><span lang="en">A <strong>hit</strong> gives a signal in a screen. Researchers repeat the measurement and use a second test to check that the signal reflects the biology they meant to measure. A <strong>lead</strong> is a promising starting point for a series of related compounds.</span><span lang="zh"><strong>命中化合物（hit）</strong>在筛选中产生信号。研究者先重复测量，再用另一种方法判断信号是否真的来自所研究的生物过程。值得进一步改造的分子，才有机会成为<strong>先导化合物（lead）</strong>。</span></p>
+<p><span lang="en">A screen might test many compounds at once, start with small fragments, or draw on natural products. Each route leads to the same questions about selectivity, exposure and safety. Preclinical studies and human trials address different parts of that picture. Monitoring continues after approval.</span><span lang="zh">可以大规模筛选化合物，也可以从小片段或天然产物出发。无论起点如何，都要评估选择性、体内暴露和安全性。临床前研究和人体试验分别回答其中一部分问题，获批后仍需监测。</span></p>
+<aside><span lang="en">Sulfanilamide resembles PABA, a building block in bacterial folate synthesis. Their shared shape helps explain how a small molecule can interfere with a pathway. The next question is which parts of that shape matter.</span><span lang="zh">磺胺与细菌合成叶酸所用的对氨基苯甲酸（PABA）结构相似。这种相似性有助于解释磺胺为何能干扰该通路。接下来要问的是，哪些结构最关键？</span></aside>
+<a class="ref" href="https://pubchem.ncbi.nlm.nih.gov/compound/5333">PubChem · Sulfanilamide ↗</a>
+<a class="ref" href="https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process">FDA · Drug development ↗</a>
+</div></section>
+<section id="sar"><div><div class="kicker">02 &nbsp; / &nbsp; <span lang="en">Lectures 05–07</span><span lang="zh">第 05–07 讲</span></div><h2><span lang="en">Structure &amp; activity</span><span lang="zh">构效关系</span></h2></div><div><h3><span lang="en">What can one substitution tell us?</span><span lang="zh">换掉一个基团，能学到什么？</span></h3>
+<p><span lang="en">To map a <strong>structure–activity relationship (SAR)</strong>, compare close analogues in the same assay. Track what changed in the molecule, which response was measured and how much compound it took to produce that response.</span><span lang="zh">研究<strong>构效关系（SAR）</strong>时，要在同一实验体系里比较结构相近的类似物。记录分子改了哪里、测量了什么效应，以及产生这一效应需要多高的浓度。</span></p>
+<p><span lang="en">Closing a chain into a ring can restrict rotation. A favorable shape may become easier to hold, or the ring may lock the molecule in the wrong pose. A <strong>bioisostere</strong> replaces a group to preserve a useful interaction while changing a property such as polarity or stability.</span><span lang="zh">把链变成环可以限制旋转，既可能让分子容易维持合适的形状，也可能把它锁在错误的构象。<strong>生物电子等排替换</strong>尝试保留关键相互作用，同时改变极性或稳定性等性质。</span></p>
+<details><summary><span lang="en">An analogue looks less active. Did binding weaken?</span><span lang="zh">类似物的活性下降，一定是结合变弱了吗？</span></summary><p><span lang="en">Possibly. Check how much dissolved and how much reached the target. A cellular readout can change even if affinity stays constant.</span><span lang="zh">有可能。还要检查有多少分子真正溶解、到达靶点。即使亲和力不变，细胞实验的结果也可能改变。</span></p></details>
+</div></section>
+<section id="properties"><div><div class="kicker">03 &nbsp; / &nbsp; <span lang="en">Lectures 08–09</span><span lang="zh">第 08–09 讲</span></div><h2><span lang="en">Ionization &amp; log D</span><span lang="zh">电离与分配</span></h2></div><div><h3><span lang="en">Why specify the pH?</span><span lang="zh">为什么要写明 pH？</span></h3>
+<p><span lang="en"><strong>log P</strong> describes how the neutral form partitions between octanol and water. <strong>log D</strong> includes all ionization states at a specified pH. Changing pH can change the mixture of charged and neutral molecules, and with it the distribution.</span><span lang="zh"><strong>log P</strong> 描述中性分子在正辛醇和水之间的分配。<strong>log D</strong> 统计指定 pH 下的各种电离形式。pH 改变时，带电和中性形式的比例会变化，分配也可能随之改变。</span></p>
+<p><span lang="en">Lipinski’s rule of five flags possible absorption or permeability problems. Watch for molecular weight above 500 Da, log P above 5, more than 5 hydrogen-bond donors or more than 10 acceptors. Several flags warrant closer inspection. Passing the screen cannot establish oral bioavailability.</span><span lang="zh">Lipinski 五规则提示吸收或通透性风险。留意分子量超过 500 Da、log P 超过 5、氢键供体超过 5 个或受体超过 10 个的情况。出现多项提示时值得进一步检查，符合规则也不能保证口服生物利用度。</span></p>
+<details><summary><span lang="en">A weak acid has pKa 5. What happens at pH 7?</span><span lang="zh">一元弱酸的 pKa 为 5，在 pH 7 时会怎样？</span></summary><p><span lang="en">[A⁻]/[HA] = 10⁽⁷⁻⁵⁾ = 100. About 99% is deprotonated. This calculation alone cannot predict absorption.</span><span lang="zh">[A⁻]/[HA] = 10⁽⁷⁻⁵⁾ = 100，约 99% 已去质子化。单凭这个计算无法预测吸收。</span></p></details>
+<a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/11259830/">Lipinski et al. · Rule of five ↗</a>
+<a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/17530776/">log P &amp; log D ↗</a>
+</div></section>
+<section id="binding"><div><div class="kicker">04 &nbsp; / &nbsp; <span lang="en">Lectures 09–12</span><span lang="zh">第 09–12 讲</span></div><h2><span lang="en">Target binding</span><span lang="zh">靶点结合</span></h2></div><div><h3><span lang="en">How much of the target is occupied?</span><span lang="zh">有多少靶点被占据了？</span></h3>
+<p><span lang="en">Hydrogen bonds depend on geometry. Opposite charges can attract, but a molecule must also give up some interactions with water to enter a binding pocket. Counting contacts alone misses that cost.</span><span lang="zh">氢键有方向性。异号电荷相互吸引，但分子进入结合口袋时，也需要放弃部分与水的相互作用。只数结合位点中的接触就会漏掉这部分代价。</span></p>
+<p><span lang="en">In a simple equilibrium model, each receptor binds one ligand. The dissociation constant <strong>K<sub>d</sub></strong> is the free ligand concentration at half occupancy. A smaller value means tighter binding under the same conditions.</span><span lang="zh">在一个受体结合一个配体的简单平衡模型中，受体占有率达到一半时的游离配体浓度等于<strong>解离常数 K<sub>d</sub></strong>。相同条件下，数值越小，结合越紧。</span></p>
+<aside><strong><span lang="en">Try the model · K<sub>d</sub> = 10 nM</span><span lang="zh">试一试 · K<sub>d</sub> = 10 nM</span></strong><p>θ = [L] / (K<sub>d</sub> + [L])</p><label for="ligand"><span lang="en">Free ligand [L]</span><span lang="zh">游离配体 [L]</span><output id="amount" for="ligand">10 nM</output></label><input type="range" id="ligand" min="0" max="100" value="10"><label for="ligand"><span lang="en">Occupied receptors</span><span lang="zh">受体占有率</span><output for="ligand" id="percent">50%</output></label><div class="rail"><div id="fill"></div></div><span lang="en">Move from 10 to 90 nM. Nine times as much ligand raises occupancy from 50% to 90%. This model says nothing about what happens after binding.</span><span lang="zh">把浓度从 10 调到 90 nM。浓度变为 9 倍，占有率从 50% 升至 90%。这个模型没有描述结合之后产生的效应。</span></aside>
+<a class="ref" href="https://www.ncbi.nlm.nih.gov/books/NBK507791/">NCBI Bookshelf · Pharmacodynamics ↗</a>
+</div></section>
+<section id="response"><div><div class="kicker">05 &nbsp; / &nbsp; <span lang="en">Lectures 13–15</span><span lang="zh">第 13–15 讲</span></div><h2><span lang="en">Receptor response</span><span lang="zh">受体与效应</span></h2></div><div><h3><span lang="en">Can a molecule bind without switching a receptor on?</span><span lang="zh">分子能结合受体，却不启动信号吗？</span></h3>
+<p><span lang="en">An agonist activates a receptor. A neutral antagonist can occupy it and block an agonist without activating it. An inverse agonist reduces baseline activity in a receptor system that signals even without an agonist. G protein–coupled receptors (GPCRs) are one example of how binding at a cell surface can alter signaling inside.</span><span lang="zh">激动剂能激活受体。中性拮抗剂可占据受体并阻碍激动剂发挥作用，自身不激活受体。如果受体没有激动剂时也有基础活性，反向激动剂可使其降低。G 蛋白偶联受体（GPCR）展示了细胞表面的结合如何改变胞内信号。</span></p>
+<p><span lang="en">On a concentration–response curve, <strong>EC₅₀</strong> locates half of that compound’s maximal response. <strong>Emax</strong> describes the plateau. In the same system, a lower EC₅₀ indicates greater potency. The plateau can still be lower.</span><span lang="zh">在浓度–效应曲线上，<strong>EC₅₀</strong> 是达到该化合物自身最大效应一半时的浓度，<strong>Emax</strong> 是曲线的平台高度。同一体系中，EC₅₀ 较低意味着效价强度较高，但最大效应仍可能较低。</span></p>
+<aside><span lang="en">The cimetidine story connects the first five topics. Histamine stimulates gastric acid secretion through H₂ receptors. Burimamide demonstrated blockade, metiamide improved oral activity but raised safety concerns, and further structural changes led to cimetidine.</span><span lang="zh">西咪替丁的故事串起了前五节。组胺通过 H₂ 受体促进胃酸分泌。Burimamide 验证了受体阻断的思路，metiamide 改善了口服活性却出现安全性问题，研究者继续修改结构，最终得到西咪替丁。</span></aside>
+<details><summary><span lang="en">Does 50% occupancy imply 50% response?</span><span lang="zh">占有率 50% 就代表效应达到 50% 吗？</span></summary><p><span lang="en">No. Signaling can amplify a response, and an antagonist can occupy receptors without activating them. Measure binding and function separately.</span><span lang="zh">不一定。信号通路可以放大效应，拮抗剂也可以结合而不激活受体。结合与功能需要分别测量。</span></p></details>
+<a class="ref" href="https://www.acs.org/education/whatischemistry/landmarks/cimetidinetagamet.html">ACS · Cimetidine ↗</a>
+</div></section>
+<section id="enzymes"><div><div class="kicker">06 &nbsp; / &nbsp; <span lang="en">Lectures 16–24</span><span lang="zh">第 16–24 讲</span></div><h2><span lang="en">Enzyme inhibition</span><span lang="zh">酶与抑制剂</span></h2></div><div><h3><span lang="en">How do inhibitors interrupt catalysis?</span><span lang="zh">抑制剂怎样干扰催化？</span></h3>
+<p><span lang="en">An enzyme lowers the activation barrier without moving the reaction equilibrium. It may orient substrates, transfer protons or use a metal ion to stabilize charge. A transition-state analogue mimics features of a fleeting high-energy configuration in a more stable structure.</span><span lang="zh">酶降低反应的活化能垒，反应平衡位置保持不变。它可以让底物以合适的方向靠近、转移质子，或利用金属离子稳定电荷。过渡态类似物用较稳定的结构模拟短暂高能状态的特征。</span></p>
+<p><span lang="en">In the simple competitive model, substrate and inhibitor cannot bind the same enzyme at once. More substrate can overcome inhibition. Apparent Kₘ increases while Vmax stays the same. In pure noncompetitive inhibition, Vmax falls while Kₘ stays the same. Mixed inhibition can change both.</span><span lang="zh">简单竞争性模型中，底物和抑制剂不能同时结合一个酶。增加底物可以克服抑制，表观 Kₘ 增大，Vmax 不变。纯非竞争性抑制使 Vmax 降低，Kₘ 不变。混合型抑制可同时改变两者。</span></p>
+<p><span lang="en">Captopril illustrates a second design idea. Its sulfur can coordinate the zinc ion in angiotensin-converting enzyme (ACE). A cofactor that helps catalysis can also help anchor an inhibitor.</span><span lang="zh">卡托普利提供了另一个设计思路。它的硫原子能与血管紧张素转换酶（ACE）中的锌离子配位。帮助催化的辅助因子也能帮助固定抑制剂。</span></p>
+<details><summary><span lang="en">Is IC₅₀ interchangeable with Kᵢ?</span><span lang="zh">IC₅₀ 和 Kᵢ 可以直接互换吗？</span></summary><p><span lang="en">IC₅₀ is the concentration that halves activity in a particular assay. Kᵢ is an inhibition constant for a specified model. Relating them requires the mechanism and assay conditions.</span><span lang="zh">IC₅₀ 是特定实验中使活性降低一半的浓度，Kᵢ 是特定模型下的抑制常数。两者换算需要了解机制和实验条件。</span></p></details>
+<a class="ref" href="https://www.ncbi.nlm.nih.gov/books/NBK92001/">Assay Guidance Manual · Enzymes ↗</a>
+</div></section>
+<section id="adme"><div><div class="kicker">07 &nbsp; / &nbsp; <span lang="en">Lectures 25–28</span><span lang="zh">第 25–28 讲</span></div><h2><span lang="en">ADME &amp; exposure</span><span lang="zh">药代动力学</span></h2></div><div><h3><span lang="en">Where does the molecule go?</span><span lang="zh">分子进了身体，接下来去哪儿？</span></h3>
+<p><span lang="en"><strong>Absorption and distribution.</strong> After an oral dose, the compound must be released and absorbed. Some may be transformed in the gut wall or liver before reaching the systemic circulation. In blood, binding to proteins and movement into tissues shape the concentration we measure.</span><span lang="zh"><strong>吸收与分布。</strong>口服后药物要先释放、吸收。一部分可能在到达体循环前就被肠壁或肝脏代谢。进入血液后，蛋白结合及组织分布会影响测到的浓度。</span></p>
+<p><span lang="en"><strong>Metabolism and excretion.</strong> Phase I includes oxidation, reduction and hydrolysis. Phase II can attach groups such as glucuronic acid or sulfate. A molecule may undergo conjugation directly. Kidneys and bile provide routes for removal of parent compound or metabolites.</span><span lang="zh"><strong>代谢与排泄。</strong>Ⅰ 相反应包括氧化、还原和水解。Ⅱ 相反应可引入葡萄糖醛酸或硫酸基团。分子也可以直接发生结合反应。原形药物或代谢产物可以经肾脏或胆汁排出。</span></p>
+<p><span lang="en">The area under the plasma concentration–time curve (<strong>AUC</strong>) measures exposure. Clearance describes the volume of plasma cleared of drug per unit time. Half-life describes a time interval. These quantities have different units and answer different questions.</span><span lang="zh">血浆浓度–时间曲线下面积（<strong>AUC</strong>）衡量暴露量。清除率用单位时间内相当于完全清除药物的血浆体积表示。半衰期衡量时间。三者的单位与含义各不相同。</span></p>
+<details><summary><span lang="en">Oral AUC is 60 and IV AUC is 50. Is bioavailability 120%?</span><span lang="zh">口服 AUC 为 60，静脉 AUC 为 50，生物利用度是 120% 吗？</span></summary><p><span lang="en">First compare doses. Suppose the oral dose was twice the IV dose. With linear kinetics, comparable clearance and matched AUC units, absolute bioavailability F = (60 / 50) × (1 / 2) = 60%. These are hypothetical values.</span><span lang="zh">先看剂量。假设口服剂量是静脉剂量的两倍，在药代动力学线性、清除率相同且 AUC 单位一致的情况下，绝对生物利用度 F = (60 / 50) × (1 / 2) = 60%。这里使用的是假设数据。</span></p></details>
+<a class="ref" href="https://www.ncbi.nlm.nih.gov/books/NBK557744/">NCBI Bookshelf · Pharmacokinetics ↗</a>
+</div></section>
+<section id="dna"><div><div class="kicker">08 &nbsp; / &nbsp; <span lang="en">Lectures 29–30</span><span lang="zh">第 29–30 讲</span></div><h2><span lang="en">DNA damage</span><span lang="zh">DNA 损伤</span></h2></div><div><h3><span lang="en">What changes when DNA is the target?</span><span lang="zh">当靶点变成 DNA，会发生什么？</span></h3>
+<p><span lang="en">DNA has two antiparallel strands. Copying the sequence requires local separation. A covalent modification at one site creates a monoadduct. A cross-link joins two sites, either on one strand or between opposite strands.</span><span lang="zh">DNA 的两条链反向平行排列。复制序列需要局部解链。单个位置的共价修饰可形成单加合物，交联则连接两个位置，可能在同一条链内，也可能跨越两条链。</span></p>
+<p><span lang="en">An interstrand cross-link ties the two strands together and can stall replication. The cellular outcome depends on the damage and the capacity for repair. Damage does not guarantee immediate cell death.</span><span lang="zh">链间交联像把两条链缝在一起，可能使复制停滞。细胞的结局取决于损伤程度与修复能力，出现损伤的细胞仍有可能存活。</span></p>
+<details><summary><span lang="en">Why end a chemistry course with selectivity?</span><span lang="zh">为什么最后又回到了选择性？</span></summary><p><span lang="en">Healthy dividing cells also copy DNA. Knowing how a molecule damages DNA tells us its mechanism. We still need to know which cells encounter it and how those cells respond.</span><span lang="zh">正常分裂的细胞也要复制 DNA。知道分子怎样损伤 DNA 只解释了作用机制，还需要理解哪些细胞会接触到它、又会如何响应。</span></p></details>
+<a class="ref" href="https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dna-cross-linking-agent">NCI · DNA cross-linking ↗</a>
+</div></section><footer><div><span lang="en">Adapted from my CHE 130 notes, Sep 25 – Dec 6, 2024.</span><span lang="zh">根据我 2024 年 9 月 25 日至 12 月 6 日的 CHE 130 笔记整理。</span><br><span lang="en">Study notes for learning. Examples and models are illustrative.</span><span lang="zh">仅用于学习。示例和模型用于解释原理。</span></div><a href="#topics"><span lang="en">Back to topics ↑</span><span lang="zh">返回目录 ↑</span></a></footer></main>
+<script>
+const langButton = document.getElementById('language');
+langButton.onclick = () => {
+  const root = document.documentElement;
+  root.lang = root.lang === 'en' ? 'zh' : 'en';
+  document.title = root.lang === 'zh' ? '医学 | CHE 130 药物化学 — Xander' : 'Medicine | CHE 130 Medicinal Chemistry — Xander';
+};
+const slider = document.getElementById('ligand');
+function updateBinding(){
+  const free = Number(slider.value);
+  const value = Number((100 * free / (10 + free)).toFixed(1)) + '%';
+  document.getElementById('amount').value = free + ' nM';
+  document.getElementById('percent').value = value;
+  document.getElementById('fill').style.width = value;
+}
+slider.addEventListener('input', updateBinding);
+updateBinding();
+</script></body></html>
