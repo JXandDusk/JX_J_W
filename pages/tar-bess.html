@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAR_BESS · 3D 设备说明书 — Xander</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/bess.css">
+  <script defer src="../assets/three.min.js"></script>
+  <script defer src="../assets/tar-bess.js"></script>
+</head>
+<body>
+<main class="manual">
+  <header>
+    <a href="bess.html">← BESS</a>
+    <button id="export">下载模型 OBJ</button>
+    <button onclick="window.print()">打印 / 保存 PDF</button>
+  </header>
+  <h1>TAR_BESS</h1>
+  <p>储能箱体设备说明书 · 依据 V2.2 现场照片记录重建，模型比例与开门角度为示意。</p>
+  <div class="viewer">
+    <div>
+      <div id="stage">
+        <img src="../assets/tar-bess.webp" alt="箱体总览">
+        <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">复位</button></div>
+      </div>
+      <div id="views" aria-label="模型视角"></div>
+      <label>电气舱门 <input type="range" min="0" max="180" value="0" id="door"> <output for="door">0°</output></label>
+      <small id="hint">拖动旋转，滚轮缩放。选择部件查看对应位置，方向键也可旋转。</small>
+    </div>
+    <aside>
+      <h2>设备索引</h2>
+      <div id="parts"></div>
+      <article aria-live="polite"><h3></h3><small></small><p></p></article>
+    </aside>
+  </div>
+  <section>
+    <h2>箱体铭牌 <small>Container ratings</small></h2>
+    <div class="ratings">
+      <div>最大总重 · MAX GROSS<b>45,000 kg</b>99,210 lb</div>
+      <div>自重 · TARE<b>5,700 kg</b>12,570 lb</div>
+      <div>额定载荷 · PAYLOAD<b>39,300 kg</b>86,640 lb</div>
+    </div>
+    <p>铭牌记录的是额定值。当前装载状态下的实际总重尚未测定。</p>
+  </section>
+  <section>
+    <h2>设备识别 <small>Component guide</small></h2>
+    <p>从四扇检修门一侧观察，右端为电气舱和两列风扇。打开模型舱门，可以区分随门移动的设备和固定在舱内的配电箱。外部控制面板的安装位置待核实，单独展示。</p>
+    <div id="guide"></div>
+  </section>
+  <section>
+    <h2>辅助供电与通信 <small>Auxiliary power &amp; CAN</small></h2>
+    <p>另一组现场照片记录了 CANBridge+ 网桥和左右两列电池簇，每列可见八层电池包。它们在这台箱体中的准确位置待核实。</p>
+    <p>网桥通过辅助电源工作，在两路 CAN 总线间转发报文。照片中的 +9–26V 为网桥的直流输入标识，PWR 对应电源状态，CAN1 和 CAN2 对应两路通信状态。电池剩余电量无法说明网桥是否已获得供电。</p>
+    <p>本手册供外观与标识识别。配电箱额定电压、电流、母排扭矩及回路连接关系均待原厂资料确认。</p>
+  </section>
+</main>
+</body>
+</html>
