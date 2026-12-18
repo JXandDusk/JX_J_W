@@ -83,7 +83,8 @@ function init() {
     parent.add(label);
   }
   // The long axis runs toward the service end at positive Z.
-  box(shell,white,0,0,-.34,2.44,2.68,5.32);
+  box(shell,white,1.18,0,-.34,.08,2.68,5.32);
+  box(shell,white,0,0,-2.96,2.44,2.68,.08);
   for(const sign of [-1,1]){
     box(shell,steel,0,sign*1.38,0,2.52,.12,6.1);
     for(const side of [-1,1]) box(shell,steel,side*1.21,0,sign*2.98,.12,2.9,.13);
@@ -91,18 +92,56 @@ function init() {
   for(let i=0;i<27;i++) box(shell,0xa0adb6,1.22,0,-2.86+i*.19,.045,2.56,.075);
   const front = group(shell,-1.23,0,0);
   front.rotation.y = -Math.PI/2;
+  const frontDoors = [];
+  const orange = 0xff7019;
+  function batteryRack(center){
+    const rack = group(front,center,0,-.18);
+    box(rack,0x131b22,0,0,-.89,1.29,2.61,1.62);
+    for(const side of [-1,1]){
+      box(rack,steel,side*.626,0,-.032,.044,2.64,.09);
+    }
+    box(rack,orange,-.402,.04,.072,.027,2.39,.028);
+    for(let layer=0;layer<8;layer++){
+      const pack = group(rack,0,1.115-layer*.263,0);
+      box(pack,0x283037,0,0,-.11,1.088,.229,.22);
+      box(pack,0x111920,0,0,.006,.47,.156,.018);
+      box(pack,steel,.012,.01,.018,.219,.068,.01);
+      for(const side of [-1,1]){
+        box(pack,dark,side*.35,.002,.027,.142,.163,.04);
+        disk(pack,steel,side*.488,.076,.015,.016,.014);
+      }
+      disk(pack,orange,-.316,.015,.04,.042,.072);
+      box(pack,orange,-.359,.015,.072,.086,.031,.03);
+      box(pack,steel,.03,-.092,.048,.82,.013,.02);
+      box(pack,0x121b23,0,-.128,-.01,1.22,.02,.072);
+    }
+    box(rack,white,0,-1.106,-.1,1.054,.223,.2);
+    box(rack,dark,0,-1.1,.025,.36,.115,.056);
+    for(const x of [-.366,.366]) disk(rack,orange,x,-1.108,.03,.054,.072);
+  }
   for(let i=0;i<4;i++){
-    const leaf = group(front,-2.24+i*1.32,0,0);
+    const center = -2.24+i*1.32;
+    batteryRack(center);
     const side = i%2 ? 1 : -1;
+    // Pivot beyond the lock rods so the two middle leaves clear each other.
+    const pivot = group(front,center+side*.657,0,.16);
+    const leaf = group(pivot,-side*.657,0,-.16);
+    leaf.userData.doorIndex=i;
+    frontDoors.push({pivot,side,angle:0,open:false});
     box(leaf,dark,0,0,0,1.313,2.59,.046);
     box(leaf,white,0,0,.032,1.25,2.52,.048);
     for(const y of [-1.04,-.38,.38,1.04]){
-      box(leaf,steel,.595*side,y,.076,.12,.07,.05);
+      box(leaf,steel,.597*side,y,.10,.113,.07,.109);
+      shape(leaf,cylinder,steel,.657*side,y,.16,.021,.084,.021);
       box(leaf,steel,-.51*side,y,.085,.105,.055,.055);
     }
     box(leaf,steel,-.51*side,0,.09,.044,2.46,.045);
     box(leaf,dark,-.43*side,-.52,.128,.21,.057,.05);
     tag(leaf,'⚠',0,.46,.06,.21,.19,'#ffd343');
+    box(leaf,white,0,0,-.032,1.24,2.5,.025);
+    for(const y of [-1.12,0,1.12]) box(leaf,0xb7c3cc,0,y,-.055,1.2,.048,.03);
+    for(const y of [-.12,-.225]) tag(leaf,'WARNING',-.296*side,y,.061,.211,.074,'#f0b36b');
+    if(i===3) tag(leaf,'⚠ WARNING',0,-.93,.061,.71,.24,'#efa542');
   }
   box(front,white,2.64,0,0,.51,2.62,.12);
   for(let i=0;i<20;i++) box(front,dark,2.64,1.16-i*.051,.07,.38,.024,.018);
@@ -183,6 +222,7 @@ function init() {
   const views = {
     '整体':[0,0,0,-58,17,7.85,4.8,0],
     '正面':[0,0,0,-90,0,6.9,3.7,0],
+    '电池舱':[-1.2,0,0,-90,8,6.9,3.95,0],
     '电气舱':[-.54,0,3,0,2,4.05,3.65,145],
     '母排特写':[-.56,-1,2.85,0,12,1.31,.79,170],
     '门内设备':[-1.752,0,3.09,0,0,1.66,2.97,180],
@@ -193,6 +233,45 @@ function init() {
   const door = find('#door');
   let yaw, pitch, zoom, view;
   const rad = Math.PI/180;
+  const doorSets = [
+    [find('#left-pair'),frontDoors.slice(0,2),'左组'],
+    [find('#right-pair'),frontDoors.slice(2),'右组'],
+    [find('#both-pairs'),frontDoors,'全部']
+  ];
+  function updateDoors(){
+    for(const [control,leaves,label] of doorSets){
+      const opened=leaves.every(leaf=>leaf.open);
+      control.textContent=label==='全部' ? (opened?'全部关闭':'全部打开') : (opened?'关闭':'打开')+label;
+      control.disabled=panel.visible;
+    }
+  }
+  let animation;
+  function swing(leaves,open){
+    cancelAnimationFrame(animation);
+    for(const leaf of leaves) leaf.open=open;
+    updateDoors();
+    const start=performance.now();
+    const initial=frontDoors.map(leaf=>leaf.angle);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step(now){
+      const t=reduced?1:Math.min(1,(now-start)/700);
+      const eased=t*t*(3-2*t);
+      frontDoors.forEach((leaf,i)=>{
+        const end=leaf.open?88:0;
+        leaf.angle=initial[i]+(end-initial[i])*eased;
+        leaf.pivot.rotation.y=leaf.side*leaf.angle*rad;
+      });
+      draw();
+      if(t<1) animation=requestAnimationFrame(step);
+    }
+    step(start);
+  }
+  for(const [control,leaves] of doorSets){
+    control.onclick=()=>{
+      if(view!=='正面' && view!=='电池舱') select('正面');
+      swing(leaves,!leaves.every(leaf=>leaf.open));
+    };
+  }
   function draw(){
     const aspect = stage.clientWidth/stage.clientHeight;
     const size = Math.max(views[view][5]/aspect,views[view][6])/zoom;
@@ -219,6 +298,15 @@ function init() {
     panel.visible=name==='外部控制';
     shell.visible=!panel.visible;
     door.disabled=panel.visible;
+    if(name==='整体'){
+      cancelAnimationFrame(animation);
+      for(const leaf of frontDoors){
+        leaf.angle=0;
+        leaf.open=false;
+        leaf.pivot.rotation.y=0;
+      }
+    }
+    updateDoors();
     for(const [key,material] of materials){
       material.emissive.setHex(id!==undefined && key.endsWith('-'+id) ? 0x005d68 : 0);
     }
@@ -232,10 +320,12 @@ function init() {
       '门内设备':'上方为消防设备，下方为 JX 接口。拖动滑块观察它们随门移动。',
       '母排特写':'按 INPUT1 与 OUTPUT1 后的正负号辨认两组母排。',
       '电气舱':'左侧为打开的检修门，中央为 EDB，右侧为六台风扇。',
-      '正面':'四扇检修门两两相对，门缝处设有锁杆。',
+      '正面':'四扇检修门分成左右两组。点击单扇门，或使用下方按钮控制一组门。',
+      '电池舱':'每列可见八层电池包、橙色线束和底部控制箱。拖动模型可查看门背及电池架深度。',
       '背面':'背板细节待补充，当前仅展示轮廓。'
     }[name] ?? '选择电气舱查看门内设备，或直接点选模型上的部件。');
-    draw();
+    if(name==='电池舱') swing(frontDoors,true);
+    else draw();
   }
   function button(parent,text,action){
     const b=document.createElement('button');
@@ -278,7 +368,14 @@ function init() {
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),10000);
   };
-  door.oninput=draw;
+  door.oninput=()=>{
+    if(['正面','背面','电池舱','门内设备','母排特写'].includes(view)){
+      const angle=door.value;
+      select('电气舱');
+      door.value=angle;
+    }
+    draw();
+  };
   canvas.onwheel=e=>{
     e.preventDefault();
     magnify(Math.exp(-e.deltaY*.001));
@@ -309,7 +406,9 @@ function init() {
     ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},camera);
     const hit=ray.intersectObject(panel.visible?panel:shell,true).find(h=>!h.object.material.map);
     const id=hit?.object.userData.id;
-    if(id!==undefined) select(parts[id][3],id);
+    const leaf=frontDoors[hit?.object.parent.userData.doorIndex];
+    if(leaf) swing([leaf],!leaf.open);
+    else if(id!==undefined) select(parts[id][3],id);
     else if(hit?.object.parent===hinge) select('电气舱');
   };
   select('整体');
@@ -325,5 +424,6 @@ try {
   find('#hint').textContent='3D 视图加载失败，请使用支持 WebGL 的浏览器。下方可查阅完整设备索引。';
   find('.zoom').hidden=true;
   find('#door').disabled=true;
+  find('#battery-doors').style.display='none';
   find('#export').disabled=true;
 }

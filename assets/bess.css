@@ -21,6 +21,14 @@
 .manual aside,.catalog {display:block;border:1px solid var(--line);border-radius:16px;background:#fffcf5;padding:20px}
 .catalog:hover {border-color:var(--accent)}
 .catalog img {width:100%;margin:0}
+.article.library {width:min(1120px,92%)}
+.models {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.catalog h2 {margin:0 0 16px;font-size:30px}
+.catalog p {font-size:16px;margin:16px 0}
+#battery-doors {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#battery-doors span {margin-right:auto}
+.manual .rack-note {font-size:14px;margin:6px 0}
+@media(max-width:450px){#battery-doors span{width:100%}}
 .manual article,.manual section,#guide>div {border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
 .manual article p,#guide p {margin:6px 0}
 .ratings {display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -31,7 +39,7 @@
 @media(max-width:880px){.viewer{grid-template-columns:1fr}}
 @media(max-width:600px){.ratings,#guide>div{grid-template-columns:1fr;gap:4px}.manual{width:92%}.manual button{padding:6px 9px}}
 @media print {
-  .manual header,.zoom,#views,#hint,.manual label,.manual aside {display:none}
+  .manual header,.zoom,#views,#hint,#battery-doors,.manual label,.manual aside {display:none}
   .manual,.viewer {display:block;width:100%;margin:0}
   #stage {height:280px}
   #guide>div,.ratings {break-inside:avoid}
