@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../assets/bess.css">
   <script defer src="../assets/three.min.js"></script>
-  <script defer src="../assets/tar-bess.js"></script>
+  <script defer src="../assets/tar-bess.js?v=doors"></script>
 </head>
 <body>
 <main class="manual">
@@ -25,8 +25,15 @@
         <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">复位</button></div>
       </div>
       <div id="views" aria-label="模型视角"></div>
-      <label>电气舱门 <input type="range" min="0" max="180" value="0" id="door"> <output for="door">0°</output></label>
-      <small id="hint">拖动旋转，滚轮缩放。选择部件查看对应位置，方向键也可旋转。</small>
+      <div id="battery-doors" role="group" aria-label="正面电池舱门">
+        <span>正面箱门</span>
+        <button id="left-pair">打开左组</button>
+        <button id="right-pair">打开右组</button>
+        <button id="both-pairs">全部打开</button>
+      </div>
+      <label>端部电气舱门 <input type="range" min="0" max="180" value="0" id="door"> <output for="door">0°</output></label>
+      <small id="hint">点击正面门板可单独开关。拖动或按方向键旋转，滚轮缩放。</small>
+      <p class="rack-note">电池舱按实拍的两列八层结构重复示意，整箱簇数和位置待确认。</p>
     </div>
     <aside>
       <h2>设备索引</h2>
@@ -50,7 +57,7 @@
   </section>
   <section>
     <h2>辅助供电与通信 <small>Auxiliary power &amp; CAN</small></h2>
-    <p>另一组现场照片记录了 CANBridge+ 网桥和左右两列电池簇，每列可见八层电池包。它们在这台箱体中的准确位置待核实。</p>
+    <p>电池舱照片中，每列电池包左侧可见橙色线束，最下方为控制箱，具体型号待确认。另一张照片记录了 CANBridge+ 网桥，其安装位置待核实。</p>
     <p>网桥通过辅助电源工作，在两路 CAN 总线间转发报文。照片中的 +9–26V 为网桥的直流输入标识，PWR 对应电源状态，CAN1 和 CAN2 对应两路通信状态。电池剩余电量无法说明网桥是否已获得供电。</p>
     <p>本手册供外观与标识识别。配电箱额定电压、电流、母排扭矩及回路连接关系均待原厂资料确认。</p>
   </section>
