@@ -28,6 +28,14 @@
 #battery-doors {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 #battery-doors span {margin-right:auto}
 .manual .rack-note {font-size:14px;margin:6px 0}
+.power-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.power-grid>div {background:#fffaf0;padding:20px;border-radius:12px;border-top:4px solid #1d4850}
+.power-grid>div+div {border-color:var(--accent)}
+.power-grid h3 {margin:0}
+.power-grid details {border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.power-grid summary {cursor:pointer;font-weight:bold;color:#1d4850}
+.power-grid p {font-size:15px;margin:8px 0}
+.power-grid button {margin-top:4px}
 @media(max-width:450px){#battery-doors span{width:100%}}
 .manual article,.manual section,#guide>div {border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
 .manual article p,#guide p {margin:6px 0}
@@ -39,6 +47,9 @@
 @media(max-width:880px){.viewer{grid-template-columns:1fr}}
 @media(max-width:600px){.ratings,#guide>div{grid-template-columns:1fr;gap:4px}.manual{width:92%}.manual button{padding:6px 9px}}
 @media print {
+  .power-grid {display:block}
+  .power-grid details {break-inside:avoid}
+  .power-grid button {display:none}
   .manual header,.zoom,#views,#hint,#battery-doors,.manual label,.manual aside {display:none}
   .manual,.viewer {display:block;width:100%;margin:0}
   #stage {height:280px}
