@@ -6,19 +6,37 @@
   <title>BESS · 储能系统 — Xander</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../assets/bess.css">
+  <style>
+    .library .models {grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+    .commission {display:flex;flex-direction:column}
+    .commission a:hover {text-decoration:underline}
+    .commission .phase {display:block;padding:18px 0;border-top:1px solid var(--line);font-size:21px;color:#193f40}
+    .phase span {display:block;font:15px/1.8 Arial,sans-serif;color:var(--text-soft);margin-top:6px}
+    .commission .open {margin-top:auto;padding-top:18px}
+  </style>
 </head>
 <body>
   <main class="article library">
     <a class="back" href="../index.html#lab-project">← Lab/Project</a>
     <p class="eyebrow">Battery Energy Storage System</p>
     <h1>BESS 箱体目录</h1>
-    <section class="models" aria-label="按项目查看箱体">
+    <section class="models" aria-label="箱体与现场调试">
       <a class="catalog" href="tar-bess.html">
         <h2>TAR_BESS</h2>
         <img src="../assets/tar-bess.webp" alt="TAR_BESS 正面四扇检修门和端部风扇">
         <p>正面电池舱、端部电气舱与外部控制面板</p>
         <strong>打开 3D 说明书 →</strong>
       </a>
+      <article class="catalog commission">
+        <h2><a href="commission.html">Commission</a></h2>
+        <a class="phase" href="commission.html#cold">Cold Commissioning · 冷调
+          <span>13 项箱体检查、证据类型与现场记录汇总</span>
+        </a>
+        <a class="phase" href="commission.html#hot">Hot Commissioning · 热调
+          <span>带电运行与设备联调，现场记录待补充</span>
+        </a>
+        <a class="open" href="commission.html"><strong>查看现场调试记录 →</strong></a>
+      </article>
     </section>
   </main>
 </body>
