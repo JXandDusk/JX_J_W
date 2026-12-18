@@ -8,6 +8,10 @@
   <link rel="stylesheet" href="style.css?v=20260920-travel-clock" />
 
   <style>
+    .bess-card {position:relative}
+    .bess-card h3 a::after {content:"";position:absolute;inset:0}
+    .bess-card h4 {position:relative;margin:0;width:fit-content}
+    .bess-card h4 a:hover {color:var(--accent);text-decoration:underline}
     .live-clock .second{height:39%;width:2px;background:#b94b3b;transform-origin:50% 100%;z-index:3}.live-time{margin:18px 0 0;text-align:center;font:600 30px/1 Arial,sans-serif;letter-spacing:.08em;color:var(--text)}.world-times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.world-times div{padding:10px;background:rgba(255,255,255,.48);text-align:center}.world-times span,.world-times small{display:block;font:9px/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.world-times strong{display:block;margin:4px 0;font:600 17px/1 Arial,sans-serif;letter-spacing:.05em;color:var(--text)}
   </style>
   <link rel="stylesheet" href="starfield.css?v=20261009" />
@@ -104,7 +108,13 @@
 <a class="subject-card" href="pages/academic-projects.html"><span class="subject-index">COURSEWORK · UC DAVIS</span><h3>Academic Labs &amp; Projects</h3><p>课程实验与学术项目：MCB120L、MCB160L，以及实验方法与原理笔记。</p><span class="subject-arrow">Explore academic work →</span></a>
 <a class="subject-card" href="pages/personal-project.html"><span class="subject-index">INDEPENDENT EXPLORATION</span><h3>Personal Projects</h3><p>个人探索与实践项目，记录独立项目的目标、过程与收获。</p><span class="subject-arrow">Explore personal work →</span></a>
 <a class="subject-card" href="pages/work-project.html"><span class="subject-index">PROFESSIONAL EXPERIENCE</span><h3>Work Projects</h3><p>工作项目与实践记录：目标、过程、方法与成果。</p><span class="subject-arrow">Explore work projects →</span></a>
-<a class="subject-card" href="pages/bess.html"><span class="subject-index">BATTERY ENERGY STORAGE SYSTEM</span><h3>BESS</h3><p>储能箱体三维模型与设备说明书，查看 TAR_BESS 的结构和部件。</p><span class="subject-arrow">Explore BESS →</span></a>
+<article class="subject-card bess-card">
+  <span class="subject-index">BATTERY ENERGY STORAGE SYSTEM</span>
+  <h3><a href="pages/bess.html">BESS</a></h3>
+  <h4><a href="pages/tar-bess.html">TAR_BESS ↗</a></h4>
+  <p>储能箱体 3D 模型与设备说明书</p>
+  <span class="subject-arrow">Explore BESS →</span>
+</article>
 </div>
     </section>
 
