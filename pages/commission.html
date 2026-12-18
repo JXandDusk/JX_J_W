@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="../style.css">
   <style>
     .article {width:min(880px,92%);margin-top:36px}
-    .article .back {margin-bottom:32px}
     .article h1 {font-size:clamp(36px,8vw,72px)}
     .article h2 {font-size:clamp(25px,4vw,36px);color:#193f40}
     .article p, .article li {font:16px/1.85 Arial,sans-serif}
@@ -17,18 +16,34 @@
     section {scroll-margin-top:12px}
     table {width:100%;border-collapse:collapse;background:#fffcf5;font:16px/1.55 Arial,sans-serif}
     th,td {padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
-    thead {background:#1d4850;color:white}
     thead th {white-space:nowrap}
+    thead {background:#1d4850;color:white}
     tbody th {font-weight:normal}
     tbody td:first-child {width:12%;font-variant-numeric:tabular-nums;color:var(--muted)}
-    tbody td:last-child {width:32%;color:#27575a}
+    tbody td:last-child {color:#27575a}
+    .cold td:last-child {width:17%}
+    tbody th {width:23%}
+    .article .scope {border-left:3px solid #b07238;padding-left:16px;font-size:15px}
+    .article .back {margin-bottom:14px}
+    @media screen and (max-width:680px){
+      table,tbody,tr,td,th {display:block}
+      thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+      tr {padding:14px;border-bottom:1px solid var(--line)}
+      tbody tr>* {padding:2px 0;border:0}
+      tbody td:first-child,tbody th {display:inline;width:auto;font-weight:bold}
+      tbody td:first-child {margin-right:8px}
+      .cold td:last-child {width:auto;font-size:14px}
+      .cold td:last-child::before {content:"留档方式 · "}
+      tbody+tbody tr:first-child>* {border:0}
+      tbody+tbody {border-top:2px solid #89a29f}
+    }
     tbody+tbody tr:first-child>* {border-top:2px solid #89a29f}
     .record {border-left:3px solid #357276;padding-left:20px;margin:28px 0}
     .record p {margin:8px 0}
     #hot {border-top:1px solid var(--line);margin-top:36px}
     @media(max-width:520px){
       th,td {padding:10px 7px;font-size:14px}
-      tbody td:last-child {width:34%}
+      tbody tr>* {padding:3px 0}
       .phases a {font-size:14px;padding:8px}
     }
     @media print {.phases {display:none}tr,.record,#hot {break-inside:avoid}}
@@ -40,6 +55,7 @@
     <p class="eyebrow">Battery Energy Storage System · Field Records</p>
     <h1>Commission</h1>
     <p>我的储能系统现场调试记录，按冷调和热调两个阶段整理。</p>
+    <p class="scope">下表整理自现场验收测试报告（SAT）和冷调记录表。电压、功率和时长均为该报告列出的项目条件。结果与备注栏尚未填写，现场操作以项目批准的测试方案为准。</p>
     <div class="phases">
       <a href="#cold">Cold Commissioning ↓</a>
       <a href="#hot">Hot Commissioning ↓</a>
@@ -47,28 +63,28 @@
     <section id="cold">
       <h2>Cold Commissioning · 冷调</h2>
       <p>我按箱体逐台记录检查结果。从箱门、密封条和积水痕迹，到高低压线束、辅助电源，再到系统状态和软件版本，每一项都有对应的留档方式。</p>
-      <table aria-label="冷调检查项目与证据类型">
+      <table class="cold" aria-label="冷调检查项目与证据类型">
         <thead>
-          <tr><th scope="col">编号</th><th scope="col">检查项目</th><th scope="col">证据类型</th></tr>
+          <tr><th scope="col">编号</th><th scope="col">检查项目</th><th scope="col">SAT 验收要求</th><th scope="col">证据类型</th></tr>
         </thead>
         <tbody>
-            <tr><td>1.1</td><th scope="row">箱门功能</th><td>视频</td></tr>
-            <tr><td>1.2</td><th scope="row">金属表面</th><td>照片</td></tr>
-            <tr><td>1.3</td><th scope="row">密封条</th><td>照片</td></tr>
-            <tr><td>1.4</td><th scope="row">积水痕迹</th><td>照片</td></tr>
-            <tr><td>1.5</td><th scope="row">指示灯外观</th><td>照片</td></tr>
-            <tr><td>1.6</td><th scope="row">门铰链</th><td>照片</td></tr>
-            <tr><td>1.7</td><th scope="row">隔离开关 OFF</th><td>照片</td></tr>
+            <tr><td>1.1</td><th scope="row">箱门功能</th><td>门扇开合正常，外观无损伤。</td><td>视频</td></tr>
+            <tr><td>1.2</td><th scope="row">金属表面</th><td>检查金属板与结构有无变形、划痕、凹陷、孔洞或破损。</td><td>照片</td></tr>
+            <tr><td>1.3</td><th scope="row">密封条</th><td>检查门扇与门框上的黑色密封条有无变形、损伤或缺失。</td><td>照片</td></tr>
+            <tr><td>1.4</td><th scope="row">积水痕迹</th><td>箱内应无积水或液体残留痕迹。</td><td>照片</td></tr>
+            <tr><td>1.5</td><th scope="row">指示灯外观</th><td>高压、低压及警告指示灯齐全，外观完好。</td><td>照片</td></tr>
+            <tr><td>1.6</td><th scope="row">门铰链</th><td>铰链无变形、损坏或断裂。</td><td>照片</td></tr>
+            <tr><td>1.7</td><th scope="row">隔离开关 OFF</th><td>记录隔离开关的可见状态，报告要求为 OFF。</td><td>照片</td></tr>
         </tbody>
         <tbody>
-            <tr><td>2.1</td><th scope="row">高压无电验证</th><td>授权测量记录</td></tr>
-            <tr><td>2.2</td><th scope="row">LV 线束</th><td>照片/记录</td></tr>
-            <tr><td>2.3</td><th scope="row">Aux Power</th><td>授权测量记录</td></tr>
-            <tr><td>2.4</td><th scope="row">HV 线束</th><td>检查记录</td></tr>
+            <tr><td>2.1</td><th scope="row">高压无电验证</th><td>报告要求每个电池簇的 HV+ 与 HV− 之间测量值为 0 V。</td><td>授权测量记录</td></tr>
+            <tr><td>2.2</td><th scope="row">LV 线束</th><td>低压线束连接与项目接线图一致。</td><td>照片/记录</td></tr>
+            <tr><td>2.3</td><th scope="row">Aux Power</th><td>核对辅助电源端子连接，报告列出的测量值为 480 VAC。</td><td>授权测量记录</td></tr>
+            <tr><td>2.4</td><th scope="row">HV 线束</th><td>箱体与电池簇的正负极电缆连接正确、牢固。</td><td>检查记录</td></tr>
         </tbody>
         <tbody>
-            <tr><td>3</td><th scope="row">系统状态</th><td>截图/Log</td></tr>
-            <tr><td>4</td><th scope="row">软件版本</th><td>截图</td></tr>
+            <tr><td>3</td><th scope="row">系统状态</th><td>监控系统无错误、警告或故障。</td><td>截图/Log</td></tr>
+            <tr><td>4</td><th scope="row">软件版本</th><td>核对 SBMU、MBMU、ETH 软件版本与项目 BMS 版本要求是否一致。</td><td>截图</td></tr>
         </tbody>
       </table>
       <div class="record">
@@ -80,8 +96,31 @@
     </section>
     <section id="hot">
       <h2>Hot Commissioning · 热调</h2>
-      <p>热调关注系统带电运行时各设备如何协同工作。这里将按测试项目记录运行状态、设备响应和测试结果。</p>
-      <p>热调项目及现场记录待补充。</p>
+      <p>热调关注系统带电运行时各设备如何协同工作。验收表从 PCS 和 EMS 的冷调完成情况开始，覆盖上电、通信、充放电、数据保存及容量测试。</p>
+      <table aria-label="热调测试项目与验收要求">
+        <thead><tr><th scope="col">编号</th><th scope="col">测试项目</th><th scope="col">SAT 验收要求</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><th scope="row">PCS 与 EMS 冷调确认</th><td>核对 PCS、EMS 的冷调进度，确认两者均已完成冷调。</td></tr>
+          <tr><td>6</td><th scope="row">系统上电</th><td>记录全部电池簇的电压状态，要求读数稳定、无故障。</td></tr>
+          <tr><td>7</td><th scope="row">EMS 通信与控制</th><td>核对 EMS 对各电池簇接触器的分合控制，要求响应正常、无故障。</td></tr>
+          <tr><td>8</td><th scope="row">充电检查</th><td>报告列出的测试条件为 0.05cp、5 分钟，要求充电稳定、无故障。</td></tr>
+          <tr><td>9</td><th scope="row">放电检查</th><td>报告列出的测试条件为 0.05cp、5 分钟，要求放电稳定、无故障。</td></tr>
+          <tr><td>10</td><th scope="row">EMS 数据保存</th><td>比对 EMS 与电池侧数据，确认数据正常保存且无故障。</td></tr>
+          <tr><td>11</td><th scope="row">容量与往返效率（RTE）</th><td>对照 ESS 监控系统的实测电压与累加电压，记录电压校正、放电、充电和再次放电的数据。报告要求填写放电容量（MWh）与往返效率（RTE）。</td></tr>
+        </tbody>
+      </table>
+      <div class="record">
+        <h3>容量测试记录 · Capacity &amp; RTE</h3>
+        <p>原表记录的功率标记为 0.5_P，充电模式为 CP-CV。单体电压记录点为放电 2.5 V、充电最高 3.65 V，三次静置时间各为 15 分钟。放电容量和 RTE 实测值待填。</p>
+      </div>
+    </section>
+    <section>
+      <h2>调试工具 · Tools</h2>
+      <p>报告列出的工具包括 1500 VDC 额定万用表、ZLGCANⅡ 工具、CATL 调试线束、调试电脑、手动充电器、手动均衡仪、数显扭矩扳手和螺丝刀套装。</p>
+    </section>
+    <section>
+      <h2>遗留事项 · Punch List</h2>
+      <p>验收报告按编号、事项和预计完成日期追踪未解决的问题。当前表内没有填写具体事项。</p>
     </section>
   </main>
 </body>
