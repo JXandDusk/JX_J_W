@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TAR_BESS · 3D 设备说明书 — Xander</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../assets/bess.css">
+  <link rel="stylesheet" href="../assets/bess.css?v=aux">
   <script defer src="../assets/three.min.js"></script>
-  <script defer src="../assets/tar-bess.js?v=doors"></script>
+  <script defer src="../assets/tar-bess.js?v=aux"></script>
 </head>
 <body>
 <main class="manual">
@@ -17,7 +17,7 @@
     <button onclick="window.print()">打印 / 保存 PDF</button>
   </header>
   <h1>TAR_BESS</h1>
-  <p>储能箱体设备说明书 · 依据 V2.2 现场照片记录重建，模型比例与开门角度为示意。</p>
+  <p>储能箱体设备说明书 · 模型比例与开门角度为示意。<a href="#aux">查看辅助配电图解 ↓</a></p>
   <div class="viewer">
     <div>
       <div id="stage">
@@ -31,9 +31,9 @@
         <button id="right-pair">打开右组</button>
         <button id="both-pairs">全部打开</button>
       </div>
-      <label>端部电气舱门 <input type="range" min="0" max="180" value="0" id="door"> <output for="door">0°</output></label>
+      <label><span id="door-name">端部电气舱门</span> <input type="range" min="0" max="180" value="0" id="door"> <output for="door">0°</output></label>
       <small id="hint">点击正面门板可单独开关。拖动或按方向键旋转，滚轮缩放。</small>
-      <p class="rack-note">电池舱按实拍的两列八层结构重复示意，整箱簇数和位置待确认。</p>
+      <p class="rack-note">电池舱按实拍的两列八层结构重复示意。B 标记端面以独立模型展示，与原箱体的位置关系待确认。</p>
     </div>
     <aside>
       <h2>设备索引</h2>
@@ -41,6 +41,48 @@
       <article aria-live="polite"><h3></h3><small></small><p></p></article>
     </aside>
   </div>
+  <section id="aux">
+    <h2>辅助配电图解 <small>Auxiliary distribution box</small></h2>
+    <p>原理图中有两组交流输入。下列电压和编号来自图纸标注，现场采用的输入电压及图纸版本待核实。点选型号可定位到柜内实物示意。</p>
+    <div class="power-grid">
+      <div>
+        <h3>三相辅助输入 · 380–480 V</h3>
+        <small>3AC + N + PE</small>
+        <details open>
+          <summary>QF1 → T1 → QF5 → UPS</summary>
+          <p>T1 次级标为 L+N / 230 V，经 QF5 进入 AC/DC 模块。备用电池经 QF6 接入 DC/DC 模块。直流输出标为 24 V，经 QF7 分配到下游。</p>
+          <button data-part="16">ND 1AC</button>
+          <button data-part="17">ND DUPS</button>
+          <button data-part="18">备用电池</button>
+        </details>
+        <details open>
+          <summary>QF7 → DC 24 V 控制支路</summary>
+          <p>主控箱内标有 IMM、ETH、MBMU，旁边列出 Fiber。K2 支路分至两台除湿机。K3 支路通往控制箱和电池架。</p>
+          <p>图中首组为 SBMU 1、CSU 1 和 CSC 1-1 至 1-8，末组为 SBMU 4、CSU 4 和 CSC 4-1 至 4-8。中间组以省略号表示。</p>
+        </details>
+        <details>
+          <summary>QF4 与 QF8 · 冷却支路</summary>
+          <p>QF4 分支标有 3AC+N / 480 V，通往 Cooling unit。T1 次级另一路经 QF8、K6 通往电气室风扇 FAN1。</p>
+          <button data-part="21">查看柜内断路器</button>
+        </details>
+        <details><summary>FU1–FU3 · 浪涌保护</summary><p>该支路经 FU1–FU3 到 SPD1–SPD4，图末标有接地符号。</p></details>
+      </div>
+      <div>
+        <h3>单相辅助输入 · 120 或 230 V</h3>
+        <small>Aux. AC · L + N</small>
+        <details open>
+          <summary>QF2 → T2 → Fire FSS</summary>
+          <p>消防支路的 T2 上方标有 L+N / 120 V，下方标有 L+N / 230 V。图中版本标记为 V2.1。</p>
+        </details>
+        <details open>
+          <summary>QF3 → T3 → Ventilation Fan</summary>
+          <p>通风支路的 T3 两侧分别标有 120 V 和 230 V，版本标记为 V2.3。原图分别列出通风风扇、电气室风扇和冷却机组。</p>
+          <button data-part="19">查看柜内变压器</button>
+        </details>
+        <details><summary>FU4–FU5 · 浪涌保护</summary><p>该支路经 FU4–FU5 到 SPD5–SPD6，图末标有接地符号。</p></details>
+      </div>
+    </div>
+  </section>
   <section>
     <h2>箱体铭牌 <small>Container ratings</small></h2>
     <div class="ratings">
@@ -57,7 +99,7 @@
   </section>
   <section>
     <h2>辅助供电与通信 <small>Auxiliary power &amp; CAN</small></h2>
-    <p>电池舱照片中，每列电池包左侧可见橙色线束，最下方为控制箱，具体型号待确认。另一张照片记录了 CANBridge+ 网桥，其安装位置待核实。</p>
+    <p>电池舱照片中，每列电池包左侧可见橙色线束，最下方为控制箱，具体型号待确认。母排近照左侧可见黑色通信模块和线束，底板下方可见红色弯管。该模块与 CANBridge+ 网桥的对应关系待核实。</p>
     <p>网桥通过辅助电源工作，在两路 CAN 总线间转发报文。照片中的 +9–26V 为网桥的直流输入标识，PWR 对应电源状态，CAN1 和 CAN2 对应两路通信状态。电池剩余电量无法说明网桥是否已获得供电。</p>
     <p>本手册供外观与标识识别。配电箱额定电压、电流、母排扭矩及回路连接关系均待原厂资料确认。</p>
   </section>
