@@ -23,9 +23,9 @@ let d=Math.min(devicePixelRatio,2);canvas.width=W*d;canvas.height=H*d;ctx.scale(
 let C=Math.cos(yaw),S=Math.sin(yaw),A=Math.cos(pitch),B=Math.sin(pitch),scale=Math.min(W/7.3,H/5.1)*zoom;
 let project=([x,y,z])=>[W/2+scale*(C*x+S*z),H*.48+scale*(A*y+B*(C*z-S*x)),A*(C*z-S*x)-B*y];
 faces=[];hit=[];
-function face(p,col,img,clip,isDoor){let v=p.map(project),a=v[0],b=v[1],c=v[3],area=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]);faces.push({p,v,col,img,clip,isDoor,area,z:v.reduce((t,r)=>t+r[2],0)/4})}
+let layer=0;function face(p,col,img,clip,isDoor){let v=p.map(project),a=v[0],b=v[1],c=v[3],area=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]);faces.push({layer,p,v,col,img,clip,isDoor,area,z:v.reduce((t,r)=>t+r[2],0)/4})}
 function block(x,y,z,w,h,l,color,angle=0,img=null,clip=null,leaf=false){
-let pt=(u,v,t)=>[x+u*Math.cos(angle)-t*Math.sin(angle),y+v,z+u*Math.sin(angle)+t*Math.cos(angle)];
+layer=0;if(l===4.72)layer=-10;else if(w===.035)layer=(x>0?-S:S)>0?1:-15;else if(h===.025)layer=B>0?1:-15;else if(z>=2.35)layer=C>0?2:-12;if(z===2.355)layer=C>0?3:-12;if(z===2.37)layer=C>0?4:-12;if(leaf)layer=C>0||S<0&&+door.value>45?6:-12;let pt=(u,v,t)=>[x+u*Math.cos(angle)-t*Math.sin(angle),y+v,z+u*Math.sin(angle)+t*Math.cos(angle)];
 let a=pt(0,0,0),b=pt(w,0,0),c=pt(w,h,0),e=pt(0,h,0),f=pt(0,0,-l),g=pt(w,0,-l),j=pt(w,h,-l),k=pt(0,h,-l);
 face([a,b,c,e],color,img,clip,leaf);if(!l)return;
 face([g,f,k,j],color,null,null,leaf);face([f,a,e,k],'#a1b2bc');face([b,g,j,c],'#afbec8');face([f,g,b,a],'#eef4f5');face([e,c,j,k],'#81949f')
@@ -43,7 +43,7 @@ block(-1.14,-1.32,2.355,1.11,2.64,.03,'#253a43');
 block(-1.09,-1.25,2.37,1.01,2.49,0,'#859ca8',tex.panel,[0,0,1100,1020]);
 block(-.025,-1.32,2.44,1.16,2.64,.11,white,0,tex.front,[479,0,483,1100]);
 block(-1.14,-1.32,2.455,1.115,2.64,.065,white,+door.value*Math.PI/180,tex.front,[0,0,479,1100],true);
-const sorted=faces.filter(f=>f.area>.001).sort((a,b)=>a.z-b.z);
+const sorted=faces.filter(f=>f.area>.001).sort((a,b)=>a.layer-b.layer||a.z-b.z);
 ctx.save();ctx.translate(W/2,H*.48+scale*1.47);ctx.scale(scale*2.7,scale*.44);let gr=ctx.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'#26435847');gr.addColorStop(1,'#26435800');ctx.fillStyle=gr;ctx.fillRect(-1,-1,2,2);ctx.restore();
 for(let f of sorted){
 let [a,b,c,e]=f.v;let path=new Path2D();path.moveTo(...a.slice(0,2));for(let r of [b,c,e])path.lineTo(...r.slice(0,2));path.closePath();
