@@ -1,0 +1,17 @@
+/* Wallpaper layer only on the existing home page; all content and navigation remain intact. */
+.starry-home {--bg:#10161b;--panel:#182329;--text:#f2f6f7;--text-soft:#e0e7e9;--muted:#c0cbd0;--accent:#c5e4e2;--line:#dce5e536;background:#10161b;isolation:isolate}
+.sea-wallpaper{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#10161b url('assets/Sea_of_Light_poster.jpg') center center/cover no-repeat}
+.sea-wallpaper video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:65% center}
+.sea-wallpaper::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,17,.54),rgba(7,12,17,.16) 70%),linear-gradient(180deg,rgba(7,12,17,.12),rgba(7,12,17,.35))}
+.starry-home .site-header{background:rgba(13,20,25,.75);backdrop-filter:blur(18px)}
+.starry-home .card,.starry-home .subject-card,.starry-home .gallery-card,.starry-home .timeline{background:rgba(17,28,34,.76);backdrop-filter:blur(12px)}
+.starry-home .muted-card{background:rgba(17,28,34,.68)}
+.starry-home a.card:hover,.starry-home .subject-card:hover{background:rgba(39,55,62,.87);border-color:#dce5e577}
+.starry-home .hero-visual{background:rgba(15,25,30,.48);backdrop-filter:blur(12px)}
+.starry-home .clock-card{background:linear-gradient(145deg,rgba(34,52,60,.78),rgba(15,25,30,.82))}
+.starry-home .section-copy,.starry-home .hero-copy{text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.wallpaper-toggle{position:fixed;right:16px;bottom:16px;z-index:30;border:1px solid #dce5e555;border-radius:20px;padding:9px 14px;background:#121b22d9;color:#f2f6f7;font:12px/1.4 'Segoe UI',Arial,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
+.wallpaper-toggle:hover{background:#26353f}.wallpaper-toggle:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:650px){.sea-wallpaper{background-position:73% center}.sea-wallpaper video{object-position:73% center}.wallpaper-toggle{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.sea-wallpaper video{display:none}.wallpaper-toggle{display:none}}
+@media print{.sea-wallpaper,.wallpaper-toggle{display:none}.starry-home .section-copy,.starry-home .hero-copy{text-shadow:none}}
