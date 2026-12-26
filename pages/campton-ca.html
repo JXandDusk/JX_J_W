@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campton_CA · 3D 设备说明书 — Xander</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../assets/bess.css">
+<style>#stage{position:relative}#stage canvas{touch-action:none}.manual #entryPic{width:100%;height:175px;object-fit:contain;background:#e5eeef;border-radius:9px}.manual #stage .zoom{z-index:2}#field-guide aside{min-width:0}</style>
+<body><main class="manual">
+<header><a href="bess.html">← BESS 箱体目录</a><button id="saveObj">下载模型 OBJ</button><button onclick="window.print()">打印 / 保存 PDF</button></header>
+<h1>Campton_CA</h1>
+<p>三风扇端面储能箱体 · <a href="#field-guide">查看 10 张实拍与电源铭牌 ↓</a></p>
+<div class="viewer"><div><div id="stage"><canvas tabindex="0" aria-label="Campton_CA 箱体模型，使用方向键旋转"></canvas>
+<div class="zoom"><button id="less" aria-label="缩小">−</button> <button id="more" aria-label="放大">＋</button> <button id="homeView">复位</button></div></div>
+<div id="views"></div><label>检修门 <input type="range" id="door" min="0" max="110" value="0"><output>0°</output></label>
+<small>拖动或按方向键旋转，滚轮缩放。点击左侧检修门开关门。</small>
+<p class="rack-note">根据实拍重建外观。箱体比例、未拍摄面、开门角度及配电柜位置均为示意。OBJ 仅含几何结构，不含照片纹理。</p></div>
+<aside><h2>设备索引</h2><div id="parts"></div><article aria-live="polite"><h3 id="partName"></h3><small id="partEn"></small><img id="entryPic" alt=""><p id="explain"></p><a id="toImage" href="#field-guide">查看对应实拍 ↓</a></article></aside></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),door=$('door');
+let yaw=-.83,pitch=.24,zoom=1,hit=[],faces=[],drag=null;
+const tex={};for(let name of ['front','panel']){let im=tex[name]=new Image;im.onload=()=>draw();im.src='atlas-'+name+'.webp'}
+function draw(){
+let W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
+let d=Math.min(devicePixelRatio,2);canvas.width=W*d;canvas.height=H*d;ctx.scale(d,d);
+let C=Math.cos(yaw),S=Math.sin(yaw),A=Math.cos(pitch),B=Math.sin(pitch),scale=Math.min(W/7.3,H/5.1)*zoom;
+let project=([x,y,z])=>[W/2+scale*(C*x+S*z),H*.48+scale*(A*y+B*(C*z-S*x)),A*(C*z-S*x)-B*y];
+faces=[];hit=[];
+function face(p,col,img,clip,isDoor){let v=p.map(project),a=v[0],b=v[1],c=v[3],area=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]);faces.push({p,v,col,img,clip,isDoor,area,z:v.reduce((t,r)=>t+r[2],0)/4})}
+function block(x,y,z,w,h,l,color,angle=0,img=null,clip=null,leaf=false){
+let pt=(u,v,t)=>[x+u*Math.cos(angle)-t*Math.sin(angle),y+v,z+u*Math.sin(angle)+t*Math.cos(angle)];
+let a=pt(0,0,0),b=pt(w,0,0),c=pt(w,h,0),e=pt(0,h,0),f=pt(0,0,-l),g=pt(w,0,-l),j=pt(w,h,-l),k=pt(0,h,-l);
+face([a,b,c,e],color,img,clip,leaf);if(!l)return;
+face([g,f,k,j],color,null,null,leaf);face([f,a,e,k],'#a1b2bc');face([b,g,j,c],'#afbec8');face([f,g,b,a],'#eef4f5');face([e,c,j,k],'#81949f')
+}
+const white='#e3eaec',steel='#9baeb7';
+block(-1.2,-1.4,2.32,2.4,2.8,4.72,white);
+for(let n=0;n<19;n++){
+ let z=2.22-n*.245;
+ for(let x of [-1.235,1.2]) block(x,-1.31,z,.035,2.62,.075,'#b0c0c8');
+ block(-1.13,-1.425,z,2.26,.025,.075,white)
+}
+for(let x of [-1.255,1.14])for(let z of [-2.27,2.46])block(x,-1.45,z,.115,2.9,.135,steel);
+for(let y of [-1.445,1.32])block(-1.16,y,2.46,2.32,.125,.14,white);
+block(-1.14,-1.32,2.355,1.11,2.64,.03,'#253a43');
+block(-1.09,-1.25,2.37,1.01,2.49,0,'#859ca8',tex.panel,[0,0,1100,1020]);
+block(-.025,-1.32,2.44,1.16,2.64,.11,white,0,tex.front,[479,0,483,1100]);
+block(-1.14,-1.32,2.455,1.115,2.64,.065,white,+door.value*Math.PI/180,tex.front,[0,0,479,1100],true);
+const sorted=faces.filter(f=>f.area>.001).sort((a,b)=>a.z-b.z);
+ctx.save();ctx.translate(W/2,H*.48+scale*1.47);ctx.scale(scale*2.7,scale*.44);let gr=ctx.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'#26435847');gr.addColorStop(1,'#26435800');ctx.fillStyle=gr;ctx.fillRect(-1,-1,2,2);ctx.restore();
+for(let f of sorted){
+let [a,b,c,e]=f.v;let path=new Path2D();path.moveTo(...a.slice(0,2));for(let r of [b,c,e])path.lineTo(...r.slice(0,2));path.closePath();
+ctx.fillStyle=f.col;ctx.fill(path);ctx.lineWidth=.55;ctx.strokeStyle='#5c73834a';ctx.stroke(path);
+if(f.img?.naturalWidth){ctx.save();ctx.transform(b[0]-a[0],b[1]-a[1],e[0]-a[0],e[1]-a[1],a[0],a[1]);ctx.drawImage(f.img,...f.clip,0,0,1,1);ctx.restore()}
+if(f.isDoor)hit.push(path)
+}
+}
+function refresh(){pitch=Math.max(-.85,Math.min(.95,pitch));zoom=Math.max(.5,Math.min(3,zoom));document.querySelector('output').textContent=door.value+'°';draw()}
+function view(y,p,z,o){yaw=y;pitch=p;zoom=z;door.value=o;refresh()}
+function add(id,t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;$(id).append(b);return b}
+const home=()=>view(-.83,.24,1,0);
+for(let [t,y,p,z,o] of [['总览',-.83,.24,1,0],['三风扇端面',0,0,1.52,0],['侧面',-1.57,.08,1.14,0],['背面',Math.PI,.12,1.4,0],['打开检修门',-.18,.07,1.36,105]])add('views',t,()=>view(y,p,z,o));
+door.oninput=refresh;$('homeView').onclick=home;function size(n){zoom*=n;refresh()}$('more').onclick=()=>size(1.15);$('less').onclick=()=>size(.87);
+canvas.onwheel=e=>{e.preventDefault();size(e.deltaY>0?.92:1.09)};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.011;pitch=drag[3]-(e.clientY-drag[1])*.009;refresh()};
+canvas.onpointercancel=()=>drag=null;
+canvas.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5&&hit.some(p=>ctx.isPointInPath(p,e.offsetX*canvas.width/canvas.clientWidth,e.offsetY*canvas.height/canvas.clientHeight))){door.value=+door.value?0:105;refresh()}drag=null};
+canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();yaw+=(e.key==='ArrowRight')*.15-(e.key==='ArrowLeft')*.15;pitch+=(e.key==='ArrowUp')*.1-(e.key==='ArrowDown')*.1;refresh()};
+new ResizeObserver(draw).observe(canvas);
+$('saveObj').onclick=()=>{let s='o Campton_CA\n',i=1;for(let f of faces){for(let [x,y,z] of f.p)s+='v '+[x,-y,z].join(' ')+'\n';s+='f '+[i,i+3,i+2,i+1].join(' ')+'\n';i+=4}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download='Campton_CA.obj';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+let list=[['风扇与舱门','Fan array & access door',0],['箱体侧壁','Side panel',1],['配电柜','Distribution cabinet',3],['保护器件','Fuse & surge protection',4],['端子排','Terminal blocks',5],['24 V 电源','Switching power supply',6],['旋转开关','Rotary switch',9]];
+window.initCam= (items,show)=>{let buttons=list.map(([name,en,n])=>add('parts',name,()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));$('partName').textContent=name;$('partEn').textContent=en;$('entryPic').src='atlas-'+items[n][0]+'.webp';$('entryPic').alt=name;$('explain').textContent=items[n][3];$('toImage').onclick=()=>show(n);show(n);if(n>=3)view(-.18,.07,1.36,105);else if(n===1)view(-1.57,.08,1.14,0);else home()}));buttons[0].click()}
+})();
+</script>
+<style>
+#field-guide{scroll-margin-top:20px;margin:48px auto 0;border-top:1px solid var(--line);padding-top:25px}
+#field-guide h2{font-size:clamp(28px,4vw,42px);margin:8px 0}
+#field-guide p{font:16px/1.75 system-ui;color:#496164;margin:10px 0 18px}
+#field-guide button{cursor:pointer;font:15px system-ui;color:#16534e;background:#fff;border:1px solid #ccdedb;border-radius:24px;padding:9px 16px}
+#field-guide button[aria-pressed=true]{color:white;background:#164641}
+#field-guide nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+#field-guide .spread{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:clamp(18px,3vw,38px)}
+#field-guide .photo{background:#172f33;display:block;width:100%;padding:0;border-radius:15px;overflow:hidden;cursor:zoom-in}
+#field-guide .photo img{display:block;width:100%;height:clamp(320px,57vh,640px);object-fit:contain}
+#field-guide .strip{display:flex;gap:9px;overflow:auto;padding:9px 0}
+#field-guide .strip button{border-radius:9px;flex:none;padding:3px}
+#field-guide .strip img{display:block;width:62px;height:58px;object-fit:cover;border-radius:6px}
+#field-guide h3{font-size:26px;margin:12px 0}
+#field-guide small{color:#286e63;font:14px system-ui}
+#field-guide dl{font:15px/1.7 system-ui;margin:20px 0}
+#field-guide dt{color:#557570;border-top:1px solid #cfdedc;padding-top:10px}
+#field-guide dd{margin:0 0 10px;overflow-wrap:anywhere}
+#field-guide aside a{text-decoration:underline}
+#field-guide dialog{border:0;padding:0;background:#102426;max-width:96vw;max-height:96vh}
+#field-guide dialog::backdrop{background:#061719db}
+#field-guide dialog img{display:block;max-width:95vw;max-height:88vh;object-fit:contain}
+#field-guide dialog button{display:block;margin:6px auto}
+@media(max-width:720px){#field-guide .spread{grid-template-columns:minmax(0,1fr)}#field-guide button{padding:8px 11px;font-size:14px}#field-guide .photo img{height:42vh}}
+</style>
+<section id="field-guide">
+<a href="bess.html">← BESS 箱体目录</a>
+<h2>Campton_CA · 实拍图册</h2>
+<p>Campton_CA 为档案名称，整箱型号待核实。外观照片来自多台箱体，配电柜与电源照片按部件归类，尚未确认与哪台箱体对应。</p>
+<nav aria-label="图册分类"><button>箱体外观</button><button>配电柜</button><button>24 V 电源</button></nav>
+<div class="spread"><div>
+<button class="photo" aria-label="放大当前照片"><img src="atlas-front.webp" alt="箱体端面"></button>
+<div class="strip"></div></div>
+<aside><div aria-live="polite"><small></small><h3></h3><p id="description"></p></div>
+<button id="previous">← 上一张</button> <button id="following">下一张 →</button>
+<dl><dt>电源模块 · MEGMEET</dt><dd>MPS241000CATL-OA</dd><dt>交流输入</dt><dd>200–240 V AC · 8 A · 50/60 Hz</dd><dt>电池直流输入</dt><dd>1000–1500 V DC · 2 A</dd><dt>直流输出</dt><dd>24 V DC · 41.7 A · 1 kW</dd></dl>
+<p>以上为辅助电源铭牌参数。1 kW 指模块输出功率，不能用来判断整箱容量或 PCS 额定功率。</p>
+<a href="personal-project.html#power-map">查看主电源与辅助电源动画 →</a></aside></div>
+<dialog><img alt=""><button>关闭大图</button></dialog>
+</section>
+<script>
+(()=>{
+const items=[
+['front',0,'端面 · 三风扇与检修门','左侧检修门上有指示灯和带透明罩的控制面板。右侧三台风扇纵向排列，是这组外观照片最明显的辨识特征。'],
+['side',0,'侧壁 · 加强筋','沿白色壁板可以看到竖向加强筋。画面还保留了菱形标志、黄色警示和橙色运输标识。'],
+['end',0,'壁板 · 正视角','从正面观察顶梁的黄黑条纹、壁板中间的十字标记和下沿的位置关系。'],
+['panel',1,'配电柜 · 上半区','从上至下可见熔断器组件、变压器、浪涌保护器、断路器和端子排。照片用于辨识部件，回路关系以对应电气图为准。'],
+['protection',1,'FU · SPD · QF','左上是 Eaton Bussmann 组件。下排左侧 CITEL 模块带有 AC Surge Protector 字样，右侧是蓝色联动手柄的断路器。'],
+['rails',1,'支路与端子排','中排左侧可见蓝色和橙色手柄，右侧为多组接线端子。可以用底板上的 QF 和 XT 编号与图纸交叉核对。'],
+['plate',2,'开关电源 · 铭牌','铭牌分别列出交流输入、电池直流输入和 24 V 直流输出。24 V × 41.7 A 约为 1 kW。仅凭铭牌无法确定两路输入的切换逻辑。'],
+['plug',2,'模块左侧 · 接插件','橙色接插件下方可见接地符号和 AC/DC 标记。颜色不能单独确定接口电压。'],
+['signals',2,'模块右侧 · 标识','沿外壳右侧可见 DC+、DC− 和下方的 ON/OFF、DC.OK、AC.OK 标记。'],
+['switch',2,'电源旁的旋转开关','右侧可见 QS1 标记和红黑色旋转手柄，上方是分层端子。具体隔离范围需要结合图纸确认。']];
+const root=document.querySelector('#field-guide'),q=s=>root.querySelector(s),tabs=[...root.querySelectorAll('nav button')],dialog=q('dialog');
+let current=0;
+function show(i){
+current=(i+items.length)%items.length;
+const [key,g,name,desc]=items[current],src='atlas-'+key+'.webp';
+tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===g));
+q('.photo img').src=src;q('.photo img').alt=name;q('small').textContent=tabs[g].textContent+'　'+(current+1)+' / 10';q('h3').textContent=name;q('#description').textContent=desc;
+q('.strip').replaceChildren();
+items.forEach(([file,group,title],j)=>{if(group!==g)return;let b=document.createElement('button'),img=new Image();img.src='atlas-'+file+'.webp';img.alt=title;b.append(img);b.onclick=()=>show(j);b.setAttribute('aria-pressed',i===j);q('.strip').append(b)})
+}
+tabs.forEach((t,j)=>t.onclick=()=>show(items.findIndex(x=>x[1]===j)));
+q('#previous').onclick=()=>show(current-1);q('#following').onclick=()=>show(current+1);
+q('.photo').onclick=()=>{q('dialog img').src=q('.photo img').src;q('dialog img').alt=items[current][2];dialog.showModal()};dialog.onclick=()=>dialog.close();show(0);window.initCam(items,show)
+})();
+</script>
+</main>
+</body>
+</html>
+
+
