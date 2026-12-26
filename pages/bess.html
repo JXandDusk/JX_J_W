@@ -27,7 +27,13 @@
         <p>正面电池舱、端部电气舱与外部控制面板</p>
         <strong>打开 3D 说明书 →</strong>
       </a>
-      <article class="catalog commission">
+      <a class="catalog" href="#field-guide" id="atlas-entry">
+<h2>三风扇端面箱体</h2>
+<img src="atlas-front.webp" alt="检修门右侧纵向排列三台风扇" style="object-fit:contain">
+<p>外观辨识 · 配电柜 · 24 V 辅助电源</p>
+<strong>查看 10 张实拍 →</strong>
+</a>
+<article class="catalog commission">
         <h2><a href="commission.html">Commission</a></h2>
         <a class="phase" href="commission.html#cold">Cold Commissioning · 冷调
           <span>13 项箱体检查、证据类型与现场记录汇总</span>
@@ -38,6 +44,75 @@
         <a class="open" href="commission.html"><strong>查看现场调试记录 →</strong></a>
       </article>
     </section>
-  </main>
+  <style>
+#field-guide{scroll-margin-top:20px;margin:48px auto 0;border-top:1px solid var(--line);padding-top:25px}
+#field-guide h2{font-size:clamp(28px,4vw,42px);margin:8px 0}
+#field-guide p{font:16px/1.75 system-ui;color:#496164;margin:10px 0 18px}
+#field-guide button{cursor:pointer;font:15px system-ui;color:#16534e;background:#fff;border:1px solid #ccdedb;border-radius:24px;padding:9px 16px}
+#field-guide button[aria-pressed=true]{color:white;background:#164641}
+#field-guide nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+#field-guide .spread{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:clamp(18px,3vw,38px)}
+#field-guide .photo{background:#172f33;display:block;width:100%;padding:0;border-radius:15px;overflow:hidden;cursor:zoom-in}
+#field-guide .photo img{display:block;width:100%;height:clamp(320px,57vh,640px);object-fit:contain}
+#field-guide .strip{display:flex;gap:9px;overflow:auto;padding:9px 0}
+#field-guide .strip button{border-radius:9px;flex:none;padding:3px}
+#field-guide .strip img{display:block;width:62px;height:58px;object-fit:cover;border-radius:6px}
+#field-guide h3{font-size:26px;margin:12px 0}
+#field-guide small{color:#286e63;font:14px system-ui}
+#field-guide dl{font:15px/1.7 system-ui;margin:20px 0}
+#field-guide dt{color:#557570;border-top:1px solid #cfdedc;padding-top:10px}
+#field-guide dd{margin:0 0 10px;overflow-wrap:anywhere}
+#field-guide aside a{text-decoration:underline}
+#field-guide dialog{border:0;padding:0;background:#102426;max-width:96vw;max-height:96vh}
+#field-guide dialog::backdrop{background:#061719db}
+#field-guide dialog img{display:block;max-width:95vw;max-height:88vh;object-fit:contain}
+#field-guide dialog button{display:block;margin:6px auto}
+@media(max-width:720px){#field-guide .spread{grid-template-columns:minmax(0,1fr)}#field-guide button{padding:8px 11px;font-size:14px}#field-guide .photo img{height:42vh}}
+</style>
+<section id="field-guide">
+<a href="#atlas-entry">↑ 返回箱体目录</a>
+<h2>三风扇端面箱体</h2>
+<p>按外观归档，整箱型号待核实。外观照片来自多台箱体，配电柜与电源照片按部件归类，尚未确认与哪台箱体对应。</p>
+<nav aria-label="图册分类"><button>箱体外观</button><button>配电柜</button><button>24 V 电源</button></nav>
+<div class="spread"><div>
+<button class="photo" aria-label="放大当前照片"><img src="atlas-front.webp" alt="箱体端面"></button>
+<div class="strip"></div></div>
+<aside><div aria-live="polite"><small></small><h3></h3><p id="description"></p></div>
+<button id="previous">← 上一张</button> <button id="following">下一张 →</button>
+<dl><dt>电源模块 · MEGMEET</dt><dd>MPS241000CATL-OA</dd><dt>交流输入</dt><dd>200–240 V AC · 8 A · 50/60 Hz</dd><dt>电池直流输入</dt><dd>1000–1500 V DC · 2 A</dd><dt>直流输出</dt><dd>24 V DC · 41.7 A · 1 kW</dd></dl>
+<p>以上为辅助电源铭牌参数。1 kW 指模块输出功率，不能用来判断整箱容量或 PCS 额定功率。</p>
+<a href="personal-project.html#power-map">查看主电源与辅助电源动画 →</a></aside></div>
+<dialog><img alt=""><button>关闭大图</button></dialog>
+</section>
+<script>
+(()=>{
+const items=[
+['front',0,'端面 · 三风扇与检修门','左侧检修门上有指示灯和带透明罩的控制面板。右侧三台风扇纵向排列，是这组外观照片最明显的辨识特征。'],
+['side',0,'侧壁 · 加强筋','沿白色壁板可以看到竖向加强筋。画面还保留了菱形标志、黄色警示和橙色运输标识。'],
+['end',0,'壁板 · 正视角','从正面观察顶梁的黄黑条纹、壁板中间的十字标记和下沿的位置关系。'],
+['panel',1,'配电柜 · 上半区','从上至下可见熔断器组件、变压器、浪涌保护器、断路器和端子排。照片用于辨识部件，回路关系以对应电气图为准。'],
+['protection',1,'FU · SPD · QF','左上是 Eaton Bussmann 组件。下排左侧 CITEL 模块带有 AC Surge Protector 字样，右侧是蓝色联动手柄的断路器。'],
+['rails',1,'支路与端子排','中排左侧可见蓝色和橙色手柄，右侧为多组接线端子。可以用底板上的 QF 和 XT 编号与图纸交叉核对。'],
+['plate',2,'开关电源 · 铭牌','铭牌分别列出交流输入、电池直流输入和 24 V 直流输出。24 V × 41.7 A 约为 1 kW。仅凭铭牌无法确定两路输入的切换逻辑。'],
+['plug',2,'模块左侧 · 接插件','橙色接插件下方可见接地符号和 AC/DC 标记。颜色不能单独确定接口电压。'],
+['signals',2,'模块右侧 · 标识','沿外壳右侧可见 DC+、DC− 和下方的 ON/OFF、DC.OK、AC.OK 标记。'],
+['switch',2,'电源旁的旋转开关','右侧可见 QS1 标记和红黑色旋转手柄，上方是分层端子。具体隔离范围需要结合图纸确认。']];
+const root=document.querySelector('#field-guide'),q=s=>root.querySelector(s),tabs=[...root.querySelectorAll('nav button')],dialog=q('dialog');
+let current=0;
+function show(i){
+current=(i+items.length)%items.length;
+const [key,g,name,desc]=items[current],src='atlas-'+key+'.webp';
+tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===g));
+q('.photo img').src=src;q('.photo img').alt=name;q('small').textContent=tabs[g].textContent+'　'+(current+1)+' / 10';q('h3').textContent=name;q('#description').textContent=desc;
+q('.strip').replaceChildren();
+items.forEach(([file,group,title],j)=>{if(group!==g)return;let b=document.createElement('button'),img=new Image();img.src='atlas-'+file+'.webp';img.alt=title;b.append(img);b.onclick=()=>show(j);b.setAttribute('aria-pressed',i===j);q('.strip').append(b)})
+}
+tabs.forEach((t,j)=>t.onclick=()=>show(items.findIndex(x=>x[1]===j)));
+q('#previous').onclick=()=>show(current-1);q('#following').onclick=()=>show(current+1);
+q('.photo').onclick=()=>{q('dialog img').src=q('.photo img').src;q('dialog img').alt=items[current][2];dialog.showModal()};dialog.onclick=()=>dialog.close();show(0)
+})();
+</script>
+</main>
 </body>
 </html>
+
